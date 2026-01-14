@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PT Cozy Taste - Order</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="icon" type="image/png" href="assets\img\logo.png">
+    <link rel="icon" type="image/png" href="assets/img/Zuppa Soup.jpg">
     <style>
         * {
             margin: 0;
@@ -15,9 +15,9 @@
         }
         
         :root {
-            --primary-color: #393E46;
-            --secondary-color: #f7c59f;
-            --dark-color: #344955;
+            --primary-color: #082955;
+            --secondary-color: #000000;
+            --dark-color: #26CCC2;
             --light-color: #f8f9fa;
             --success-color: #4CAF50;
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -37,7 +37,7 @@
         
         /* Header & Navigation */
         header {
-            background-color: #948979;
+            background-color: #1D546D;
             box-shadow: var(--shadow);
             position: sticky;
             top: 0;
@@ -133,7 +133,7 @@
         /* Home Section */
         .hero {
             background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
-                        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+                        url('assets/img/TAU.png');
             background-size: cover;
             background-position: center;
             color: white;
@@ -169,7 +169,7 @@
         }
         
         .btn:hover {
-            background-color: #ADA991;
+            background-color: #003ba8;
             transform: translateY(-3px);
             box-shadow: var(--shadow);
         }
@@ -547,6 +547,45 @@
         }
     </style>
 </head>
+<script>
+    // fungsi untuk pindah section
+    function showSection(sectionId) {
+        // hapus active dari semua section
+        document.querySelectorAll('.content-section').forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // hapus active dari semua nav link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.classList.remove('active');
+        });
+
+        // tampilkan section yang dipilih
+        document.getElementById(sectionId).classList.add('active');
+
+        // aktifkan nav link sesuai section
+        const activeLink = document.querySelector(`.nav-link[data-section="${sectionId}"]`);
+        if (activeLink) {
+            activeLink.classList.add('active');
+        }
+    }
+
+    // klik tombol Pesan Sekarang
+    document.getElementById('btn-order').addEventListener('click', function (e) {
+        e.preventDefault();
+        showSection('order');
+    });
+
+    // klik menu navbar
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const section = this.getAttribute('data-section');
+            showSection(section);
+        });
+    });
+</script>
+
 <body>
     <!-- Header & Navigation -->
     <header>
@@ -554,7 +593,7 @@
             <nav>
                 <div class="logo">
                     <i class="fas fa-utensils"></i>
-                    <span>FoodExpress</span>
+                    <span>Food Order</span>
                 </div>
                 
                 <ul class="nav-menu">
@@ -579,29 +618,12 @@
             <!-- Home Section -->
             <section id="home" class="content-section active">
                 <div class="hero">
-                    <h1>Makanan Enak, Dipesan dengan Mudah</h1>
-                    <p>Nikmati berbagai pilihan makanan dari restoran terbaik di kota Anda. Pesan sekarang dan makanan akan diantar ke depan pintu Anda.</p>
-                    <a id="#order" class="btn">Pesan Sekarang</a>
+                    <h1>WARM FOOD, WARM FEELINGS</h1>
+                    <p>Nikmati berbagai pilihan makanan dari Kampus. Pesan sekarang dan makanan akan diantar ke depan pintu Anda.</p>
+                    <a href="#" class="btn" id="btn-order">Pesan Sekarang</a>
 
                 </div>
                 
-                <!-- <div class="features">
-                    <div class="feature-card">
-                        <i class="fas fa-bolt"></i>
-                        <h3>Pesan Cepat</h3>
-                        <p>Hanya dengan beberapa klik, pesanan Anda akan segera diproses dan dikirimkan.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-utensils"></i>
-                        <h3>Pilihan Beragam</h3>
-                        <p>Ratusan menu dari berbagai restoran tersedia untuk memenuhi selera Anda.</p>
-                    </div>
-                    <div class="feature-card">
-                        <i class="fas fa-headset"></i>
-                        <h3>Dukungan 24/7</h3>
-                        <p>Butuh bantuan? klik disini ya ^^</p>
-                    </div>
-                </div> -->
             </section>
             
             <!-- Order Section -->
@@ -646,43 +668,34 @@
                         <div class="profile-avatar">
                             <i class="fas fa-user"></i>
                         </div>
-                        <h2>Hanna Dea</h2>
-                        <!-- <p>Member sejak: 15 Januari 2023</p> -->
+                        <h2>Hanna Dea Sabrina</h2>
+                        <button class="btn edit-profile-btn" id="edit-profile-btn">
+        Edit Profil
+    </button>
                     </div>
                     
                     <div class="profile-body">
                         <div class="profile-info">
                             <div class="info-item">
-                                <i class="fas fa-envelope"></i>
-                                <div>
-                                    <h4>Email</h4>
-                                    <p>hdsjsy083@gmail.com</p>
-                                </div>
-                            </div>
-                            <div class="info-item">
                                 <i class="fas fa-phone"></i>
                                 <div>
                                     <h4>Telepon</h4>
-                                    <p>+62 831-5952-8104</p>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <div>
-                                    <h4>Alamat</h4>
-                                    <p>Jalan jalan</p>
-                                </div>
-                            </div>
-                            <div class="info-item">
-                                <i class="fas fa-heart"></i>
-                                <div>
-                                    <h4>Poin Loyalty</h4>
-                                    <p>1,250 poin</p>
+                                    <p id="profile-container">+62 831-5952-8104</p>
                                 </div>
                             </div>
                         </div>
                         
-                        <div class="order-history">
+                    <div class="profile-body">
+                        <div class="Class-item">
+                            <div class="Class-item">
+                                <i class="fas fa-user"></i>
+                                <div>
+                                    <h4>Class</h4>
+                                    <p id="class">+62 831-5952-8104</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="order-history">
                             <h3>Riwayat Pesanan</h3>
                             <div class="order-item">
                                 <div>
@@ -705,7 +718,7 @@
                                 </div>
                                 <div class="order-status status-processing">Diproses</div>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </section>
@@ -744,68 +757,84 @@
         const foodItems = [
             {
                 id: 1,
-                name: "Nasi Goreng Special",
-                description: "Nasi goreng dengan ayam, udang, telur, dan sayuran",
-                price: 35000,
+                name: "Zupere’  Corn",
+                description: "Berisi jagung yang menbuat rasanya manis dan gurih",
+                price: 18500,
                 category: "makanan",
-                image: "https://images.unsplash.com/photo-1633913660142-0d6d6c8d6e6e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+                image: "assets/img/zuppa soup corn.jpg"
+            }, 
+            {
+                id: 1,
+                name: "Zupere’  Vegan",
+                description: "Berisi Sayuran segar yang menbuat rasanya lebih sehat",
+                price: 18500,
+                category: "makanan",
+                image: "assets/img/sayur.jpg"
+            },
+             {
+                id: 1,
+                name: "Zupere’  Beef",
+                description: "Berisi daging sapi yang menbuat rasanya manis dan gurih",
+                price: 18500,
+                category: "makanan",
+                image: "assets/img/beef.jpg"
             },
             {
                 id: 2,
-                name: "Mie Ayam Jamur",
-                description: "Mie ayam dengan jamur kancing dan pangsit",
-                price: 28000,
+                name: "Potato’s original",
+                description: "Kentang yang dibentuk seperti kotak lalu digoreng. Rasanya original, namun tetap gurih",
+                price: 15000,
                 category: "makanan",
                 image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
             },
-            {
-                id: 3,
-                name: "Ayam Bakar Madu",
-                description: "Ayam bakar dengan bumbu madu spesial dan lalapan",
-                price: 42000,
-                category: "makanan",
-                image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 4,
-                name: "Es Teh Manis",
-                description: "Es teh dengan gula sesuai selera",
-                price: 8000,
-                category: "minuman",
-                image: "https://images.unsplash.com/photo-1561123451-e5c0c8afc2c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 5,
-                name: "Jus Alpukat",
-                description: "Jus alpukat segar dengan susu kental manis",
-                price: 18000,
-                category: "minuman",
-                image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 6,
-                name: "Kentang Goreng",
-                description: "Kentang goreng renyah dengan saus tomat dan mayones",
-                price: 15000,
-                category: "snack",
-                image: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 7,
-                name: "Pisang Goreng",
-                description: "Pisang goreng crispy dengan keju dan coklat",
-                price: 12000,
-                category: "dessert",
-                image: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
-            },
-            {
-                id: 8,
-                name: "Brownies Coklat",
-                description: "Brownies coklat lembut dengan kacang almond",
-                price: 20000,
-                category: "dessert",
-                image: "https://images.unsplash.com/photo-1574085733277-851d9d856a3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
-            }
+            // {
+            //     id: 3,
+            //     name: "Ayam Bakar Madu",
+            //     description: "Ayam bakar dengan bumbu madu spesial dan lalapan",
+            //     price: 42000,
+            //     category: "makanan",
+            //     image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            // },
+            // {
+            //     id: 4,
+            //     name: "Es Teh Manis",
+            //     description: "Es teh dengan gula sesuai selera",
+            //     price: 8000,
+            //     category: "minuman",
+            //     image: "https://images.unsplash.com/photo-1561123451-e5c0c8afc2c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            // },
+            // {
+            //     id: 5,
+            //     name: "Jus Alpukat",
+            //     description: "Jus alpukat segar dengan susu kental manis",
+            //     price: 18000,
+            //     category: "minuman",
+            //     image: "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            // },
+            // {
+            //     id: 6,
+            //     name: "Kentang Goreng",
+            //     description: "Kentang goreng renyah dengan saus tomat dan mayones",
+            //     price: 15000,
+            //     category: "snack",
+            //     image: "https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            // },
+            // {
+            //     id: 7,
+            //     name: "Pisang Goreng",
+            //     description: "Pisang goreng crispy dengan keju dan coklat",
+            //     price: 12000,
+            //     category: "dessert",
+            //     image: "https://images.unsplash.com/photo-1603532648955-039310d9ed75?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            // },
+            // {
+            //     id: 8,
+            //     name: "Brownies Coklat",
+            //     description: "Brownies coklat lembut dengan kacang almond",
+            //     price: 20000,
+            //     category: "dessert",
+            //     image: "https://images.unsplash.com/photo-1574085733277-851d9d856a3a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80"
+            // }
         ];
 
         // Cart state
@@ -894,7 +923,7 @@
                 const message = `Halo FoodExpress, saya ingin memesan:%0A%0A${orderDetails}%0A%0ATotal: Rp ${total}%0A%0ATerima kasih!`;
                 
                 // Open WhatsApp with pre-filled message
-                window.open(`https://wa.me/6281234567890?text=${message}`, '_blank');
+                window.open(`https://wa.me/6283159528104${message}`, '_blank');
                 
                 // Clear cart after checkout
                 cart = [];
